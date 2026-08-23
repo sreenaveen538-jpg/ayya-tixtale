@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYYA TEXTILE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#a13d2d;
+    --primary-dark:#812618;
+    --text-dark:#1b1c1c;
+    --text-brown:#57423e;
+    --text-muted:#8a726d;
+    --border:#ddc0bb;
+    --bg-cream:#fcf9f8;
+    --bg-light:#f6f3f2;
+    --bg-footer:#f0eded;
+    --accent-light:#ffccc3;
+    --whatsapp:#25d366;
+    --placeholder:#dcd9d9;
+    --font-heading:'Playfair Display', Georgia, serif;
+    --font-body:'Inter', -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:var(--font-body); color:var(--text-dark); background:var(--bg-cream); line-height:1.5;}
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none; cursor:pointer;}
+  button{font-family:inherit; cursor:pointer; border:none;}
+  input, select, textarea{font-family:inherit; font-size:16px;}
+  h1,h2,h3,h4{font-family:var(--font-heading);}
+
+  .page{display:none;}
+  .page.active{display:block;}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 24px; font-weight:600; font-size:14px; letter-spacing:0.7px; border-radius:4px; transition:opacity .15s;}
+  .btn:hover{opacity:.9;}
+  .btn-primary{background:var(--primary); color:#fff;}
+  .btn-primary-light{background:var(--primary); color:var(--accent-light);}
+  .btn-outline-dark{background:transparent; border:1px solid var(--primary-dark); color:var(--primary-dark);}
+  .btn-outline-muted{background:transparent; border:1px solid var(--text-muted); color:var(--text-dark);}
+  .btn-white{background:#fff; color:var(--text-dark); box-shadow:0 4px 6px rgba(161,61,45,0.08);}
+  .btn-whatsapp{background:var(--whatsapp); color:#fff;}
+  .btn-dark-solid{background:var(--primary-dark); color:#fff; border-radius:0;}
+  .btn:disabled{opacity:.6; cursor:not-allowed;}
+
+  /* ---------- Top Nav Bar ---------- */
+  .navbar{position:sticky; top:0; z-index:100; background:var(--bg-cream); box-shadow:0 1px 1px rgba(0,0,0,0.05);}
+  .nav-container{max-width:1440px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:16px 64px;}
+  .nav-brand{font-family:var(--font-heading); font-weight:700; font-size:24px; color:var(--primary-dark); letter-spacing:-0.6px;}
+  .nav-links{display:flex; align-items:center; gap:32px;}
+  .nav-link{font-size:16px; color:var(--text-brown); font-weight:400; padding-bottom:6px;}
+  .nav-link.active{color:var(--primary-dark); font-weight:700; border-bottom:2px solid var(--primary-dark);}
+  .nav-actions{display:flex; align-items:center; gap:18px;}
+  .nav-icon-btn{background:none; padding:8px; border-radius:9999px; display:flex; align-items:center; justify-content:center;}
+  .nav-icon-btn svg{width:19px; height:19px; stroke:var(--text-dark); fill:none; stroke-width:1.8;}
+  .nav-icon-btn:hover{background:rgba(129,38,24,0.08);}
+  .owner-tag{background:var(--primary-dark); color:#fff; font-size:11px; font-weight:700; letter-spacing:0.5px; padding:4px 10px; border-radius:9999px; margin-right:4px;}
+  .cart-count-badge{position:absolute; top:2px; right:2px; background:var(--primary); color:#fff; font-size:10px; font-weight:700; min-width:16px; height:16px; border-radius:9999px; align-items:center; justify-content:center; padding:0 3px; line-height:1; display:none;}
+
+  /* ================= LOGIN PAGE ================= */
+  #page-login .login-wrap{display:flex; min-height:100vh; flex-wrap:wrap;}
+  .login-hero{flex:1 1 480px; position:relative; min-height:520px; background-size:cover; background-position:center;
+    background-image:linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.3) 50%, rgba(0,0,0,0) 100%), url('https://www.figma.com/api/mcp/asset/457af8dc-6042-4c62-bde9-78a68af92908.png');
+    display:flex; align-items:flex-end; padding:64px;}
+  .login-hero-content{max-width:512px; color:#fff;}
+  .login-hero-content h1{font-size:44px; font-weight:700; letter-spacing:-1px; margin-bottom:12px;}
+  .login-hero-content h2{font-size:26px; font-weight:600; margin-bottom:12px; line-height:1.3;}
+  .login-hero-content p{font-size:17px; color:rgba(255,255,255,0.9);}
+  .login-form-side{flex:1 1 420px; background:var(--bg-cream); display:flex; align-items:center; justify-content:center; padding:48px 24px;}
+  .login-card{background:#fff; max-width:448px; width:100%; padding:40px; border-radius:8px; box-shadow:0 4px 6px rgba(161,61,45,0.04); display:flex; flex-direction:column; gap:32px;}
+  .login-card-header{text-align:center;}
+  .login-card-header h2{font-size:30px; font-weight:600; margin-bottom:8px;}
+  .login-card-header p{color:var(--text-brown); font-size:15px;}
+  .form-group{display:flex; flex-direction:column; gap:4px; margin-bottom:16px;}
+  .form-group label{font-size:14px; font-weight:600; letter-spacing:0.6px;}
+  .form-group input, .form-group textarea{border:1px solid var(--border); border-radius:4px; padding:14px 13px; width:100%; background:#fff; color:var(--text-dark);}
+  .form-group input::placeholder, .form-group textarea::placeholder{color:#6b7280;}
+  .form-row-end{display:flex; justify-content:flex-end; margin:-8px 0 12px;}
+  .link-accent{color:var(--primary-dark); font-size:14px; font-weight:600; letter-spacing:0.6px;}
+  .login-links{display:flex; flex-direction:column; align-items:center; gap:12px; margin-top:8px;}
+  .login-links .create-account{font-weight:600; font-size:14px; text-decoration:underline; letter-spacing:0.6px;}
+  .login-links .guest-link{display:flex; align-items:center; gap:4px; color:var(--text-brown); font-size:15px;}
+  .login-error{color:#a13d2d; font-size:13px; text-align:center; min-height:18px;}
+
+  /* ================= SECTIONS SHARED ================= */
+  .section{padding:80px 64px;}
+  .section-inner{max-width:1280px; margin:0 auto;}
+  .section-header{text-align:center; margin-bottom:40px;}
+  .section-header h2{font-size:32px; font-weight:600; margin-bottom:8px;}
+  .section-header p{color:var(--text-brown); font-size:16px;}
+
+  /* ---- Hero (home) ---- */
+  .hero-home{position:relative; min-height:600px; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden; background:var(--bg-light);
+    background-image:linear-gradient(to top, rgba(252,249,248,0.95), rgba(252,249,248,0.4) 50%, rgba(252,249,248,0)), url('https://www.figma.com/api/mcp/asset/9d37fe77-4205-4244-a77d-f8a82a3f0a35.png');
+    background-size:cover; background-position:center;}
+  .hero-home-content{max-width:896px; padding:64px; margin:0 auto;}
+  .hero-home-content h1{font-size:48px; font-weight:700; letter-spacing:-1px; line-height:1.15; margin-bottom:24px;}
+  .hero-home-content p{font-size:18px; color:var(--text-brown); margin-bottom:32px; max-width:672px; margin-left:auto; margin-right:auto;}
+  .hero-buttons{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+
+  /* ---- Collection / product cards ---- */
+  .collection-header-row{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:40px; flex-wrap:wrap; gap:16px;}
+  .collection-header-row h2{font-size:32px; font-weight:600; margin-bottom:8px;}
+  .collection-header-row p{color:var(--text-brown);}
+  .view-all-link{display:flex; align-items:center; gap:4px; color:var(--primary-dark); font-weight:600; font-size:14px; letter-spacing:0.6px;}
+  .collection-section{background:var(--bg-light);}
+  .product-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:22px;}
+  .product-card{background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 12px rgba(161,61,45,0.04); position:relative;}
+  .collection-upload-bar{display:flex; justify-content:space-between; align-items:center; gap:16px; margin:-18px 0 28px; flex-wrap:wrap;}
+  .collection-upload-note{color:var(--text-brown); font-size:14px;}
+  .upload-many-btn{display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:4px; background:var(--primary-dark); color:#fff; font-weight:600; font-size:14px;}
+  .upload-many-btn:hover{opacity:.9;}
+  .empty-products{grid-column:1/-1; padding:60px 20px; text-align:center; background:#fff; border-radius:12px; color:var(--text-brown);}
+  .empty-products h3{font-size:24px; margin-bottom:8px;}
+  .product-image-wrap{position:relative; height:300px; overflow:hidden; background:#e4e2e1;}
+  .product-image{width:100%; height:100%; object-fit:cover;}
+  .product-badge{position:absolute; top:16px; left:16px; padding:5px 13px; border-radius:9999px; font-size:12px; backdrop-filter:blur(2px);}
+  .badge-new{background:rgba(161,61,45,0.1); border:1px solid rgba(129,38,24,0.2); color:var(--primary-dark);}
+  .badge-limited{background:rgba(220,217,217,0.85); color:var(--text-dark);}
+  .owner-edit-btn{position:absolute; top:16px; right:16px; width:32px; height:32px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.2); display:flex; align-items:center; justify-content:center; font-size:14px;}
+  .product-info{padding:24px; display:flex; flex-direction:column; gap:16px;}
+  .product-title-row{display:flex; justify-content:space-between; align-items:flex-start; gap:8px;}
+  .product-title{font-size:22px; font-weight:600;}
+  .product-price{font-size:14px; font-weight:600; color:var(--primary-dark); letter-spacing:0.6px; white-space:nowrap;}
+  .product-actions{display:flex; gap:8px;}
+  .btn-view-details{flex:1; border:1px solid var(--primary-dark); color:var(--primary-dark); background:transparent; border-radius:4px; padding:9px 4px; font-weight:600; font-size:14px; letter-spacing:0.6px;}
+  .btn-icon-cart{background:var(--primary); border-radius:4px; padding:9px 10px; display:flex; align-items:center; justify-content:center;}
+  .btn-icon-cart svg{width:16px; height:16px; stroke:#fff; fill:none; stroke-width:2;}
+
+  /* ---- Category section ---- */
+  .category-grid{display:flex; gap:24px; flex-wrap:wrap;}
+  .category-card{flex:1 1 400px; height:500px; border-radius:12px; overflow:hidden; position:relative; background-size:cover; background-position:center; display:flex; align-items:flex-end;}
+  .category-card::before{content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(252,249,248,0.92), rgba(252,249,248,0.2) 55%, rgba(252,249,248,0));}
+  .category-content{position:relative; padding:40px; display:flex; flex-direction:column; gap:8px;}
+  .category-content h3{font-size:40px; font-weight:700; letter-spacing:-1px; line-height:1.1;}
+  .category-content p{color:var(--text-brown); max-width:384px; margin-bottom:8px;}
+
+  /* ---- Why choose ---- */
+  .why-choose{background:var(--bg-light); border-top:1px solid rgba(221,192,187,0.2); border-bottom:1px solid rgba(221,192,187,0.2);}
+  .why-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:24px; text-align:center;}
+  .why-icon{width:64px; height:64px; border-radius:9999px; background:#fff; box-shadow:0 4px 6px rgba(161,61,45,0.04); display:flex; align-items:center; justify-content:center; margin:0 auto 24px;}
+  .why-icon svg{width:26px; height:26px; stroke:var(--primary-dark); fill:none; stroke-width:1.6;}
+  .why-grid h3{font-size:22px; font-weight:600; margin-bottom:8px;}
+  .why-grid p{color:var(--text-brown); font-size:15px;}
+
+  /* ---- CTA ---- */
+  .cta-section{position:relative; overflow:hidden;}
+  .cta-box{max-width:896px; margin:0 auto; background:#fff; border:1px solid rgba(221,192,187,0.15); border-radius:16px; box-shadow:0 8px 12px rgba(161,61,45,0.1); padding:64px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:16px;}
+  .cta-box h2{font-size:42px; font-weight:700; letter-spacing:-1px; line-height:1.15;}
+  .cta-box p{color:var(--text-brown); font-size:18px; max-width:672px;}
+  .cta-buttons{display:flex; gap:16px; flex-wrap:wrap; justify-content:center; padding-top:16px;}
+
+  /* ---- Footer ---- */
+  .footer{background:var(--bg-footer); padding:80px 64px 40px;}
+  .footer-inner{max-width:1280px; margin:0 auto; display:grid; grid-template-columns:repeat(4, 1fr); gap:24px;}
+  .footer-brand h4{font-size:16px; font-weight:700; margin-bottom:16px;}
+  .footer-brand p{color:var(--text-brown); font-size:12px; opacity:0.8; max-width:200px;}
+  .footer-col h4{font-size:14px; font-weight:600; letter-spacing:0.6px; margin-bottom:20px;}
+  .footer-col a{display:block; color:var(--text-brown); font-size:12px; opacity:0.8; margin-bottom:12px;}
+  .footer-social{display:flex; gap:16px; margin-top:4px;}
+  .footer-social a{opacity:0.8;}
+  .footer-social svg{width:19px; height:17px; stroke:var(--text-brown); fill:none; stroke-width:1.6;}
+  .footer-bottom{max-width:1280px; margin:40px auto 0; padding-top:17px; border-top:1px solid rgba(221,192,187,0.3); color:var(--text-brown); font-size:12px; opacity:0.8;}
+
+  .footer-simple{background:var(--bg-footer); padding:40px 64px;}
+  .footer-simple-inner{max-width:1280px; margin:0 auto; display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:24px;}
+  .footer-simple-inner .links-row{display:flex; gap:24px; flex-wrap:wrap;}
+  .footer-simple-inner a{color:var(--text-brown); font-size:12px; opacity:0.8;}
+
+  /* ================= CONTACT PAGE ================= */
+  .contact-header{text-align:center; padding:80px 64px 0;}
+  .contact-header h1{font-size:44px; font-weight:700; letter-spacing:-1px; margin-bottom:12px;}
+  .contact-header p{color:var(--text-brown); font-size:18px; max-width:672px; margin:0 auto;}
+  .contact-columns{max-width:1280px; margin:0 auto; padding:64px; display:grid; grid-template-columns:5fr 7fr; gap:24px; align-items:start;}
+  .contact-columns h2{font-size:30px; font-weight:600; margin-bottom:24px;}
+  .contact-card{background:var(--bg-cream); box-shadow:0 4px 6px rgba(161,61,45,0.04); border-radius:8px; padding:24px; display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; flex-wrap:wrap;}
+  .contact-card-left{display:flex; gap:12px; align-items:center;}
+  .contact-icon{width:44px; height:44px; border-radius:12px; background:#f1e4e1; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .contact-icon svg{width:20px; height:20px; stroke:var(--primary-dark); fill:none; stroke-width:1.7;}
+  .contact-card h3{font-size:14px; font-weight:600; letter-spacing:0.6px; color:var(--text-brown); margin-bottom:2px;}
+  .contact-card .contact-value{font-size:18px; font-weight:600;}
+  .enquiry-box{background:var(--bg-cream); box-shadow:0 8px 12px rgba(161,61,45,0.1); border-radius:8px; padding:40px;}
+  .enquiry-box h2{margin-bottom:24px;}
+  .form-message{font-size:14px; margin-top:8px; min-height:20px;}
+  .form-message.success{color:#1a7a1a;}
+  .form-message.error{color:var(--primary);}
+  .optional-tag{font-size:14px; color:var(--text-muted); font-weight:400; letter-spacing:0.6px;}
+
+  /* ---- FAQ ---- */
+  .faq-section{max-width:896px; margin:0 auto; padding:0 64px 80px;}
+  .faq-item{background:var(--bg-cream); box-shadow:0 4px 12px rgba(161,61,45,0.04); margin-bottom:12px; border-radius:4px; overflow:hidden;}
+  .faq-question{display:flex; align-items:center; justify-content:space-between; padding:24px; font-size:14px; font-weight:600; letter-spacing:0.6px;}
+  .faq-chevron{transition:transform .2s; flex-shrink:0;}
+  .faq-item.open .faq-chevron{transform:rotate(180deg);}
+  .faq-answer{max-height:0; overflow:hidden; transition:max-height .25s ease; padding:0 24px; color:var(--text-brown); font-size:14px;}
+  .faq-item.open .faq-answer{max-height:200px; padding:0 24px 24px;}
+
+  /* ---- Product Detail Page ---- */
+  .product-detail-layout{display:grid; grid-template-columns:1fr 1fr; gap:48px; padding-bottom:80px;}
+  .product-detail-image-wrap{border-radius:12px; overflow:hidden; background:#e4e2e1; height:560px;}
+  .product-detail-image{width:100%; height:100%; object-fit:cover;}
+  .product-detail-info{display:flex; flex-direction:column;}
+  .product-detail-info h1{font-size:34px; font-weight:600; margin-bottom:8px;}
+  .product-detail-price{font-size:26px; font-weight:700; color:var(--primary-dark); margin-bottom:20px;}
+  .product-detail-desc{color:var(--text-brown); font-size:15px; margin-bottom:28px; line-height:1.7;}
+  .product-detail-qty-row{display:flex; align-items:center; gap:16px; margin-bottom:28px;}
+  .qty-label{font-weight:600; font-size:14px; letter-spacing:0.6px;}
+  .qty-stepper{display:flex; align-items:center; border:1px solid var(--border); border-radius:4px; overflow:hidden;}
+  .qty-stepper button{background:var(--bg-light); width:36px; height:36px; font-size:18px; font-weight:600; color:var(--primary-dark);}
+  .qty-stepper span{width:40px; text-align:center; font-weight:600;}
+  .product-detail-actions{display:flex; gap:16px; margin-bottom:32px; flex-wrap:wrap;}
+  .product-detail-meta{border-top:1px solid var(--border); padding-top:20px; display:flex; flex-direction:column; gap:10px; color:var(--text-brown); font-size:14px;}
+
+  /* ---- Cart Page ---- */
+  .cart-layout{display:grid; grid-template-columns:2fr 1fr; gap:32px; align-items:start;}
+  .cart-item{display:flex; align-items:center; gap:16px; background:#fff; border-radius:8px; box-shadow:0 4px 6px rgba(161,61,45,0.04); padding:16px; margin-bottom:16px; flex-wrap:wrap;}
+  .cart-item-img{width:90px; height:90px; border-radius:8px; object-fit:cover; background:#e4e2e1; flex-shrink:0;}
+  .cart-item-info{flex:1; min-width:160px;}
+  .cart-item-info h3{font-size:17px; font-weight:600; margin-bottom:4px;}
+  .cart-item-info .cart-item-price{color:var(--primary-dark); font-weight:600; font-size:14px;}
+  .cart-item-remove{color:var(--primary); font-size:13px; font-weight:600; margin-top:6px; display:inline-block;}
+  .cart-item-line-total{font-weight:700; font-size:16px; min-width:90px; text-align:right;}
+  .cart-summary-box{background:#fff; border-radius:8px; box-shadow:0 8px 12px rgba(161,61,45,0.1); padding:32px;}
+  .cart-summary-box h2{font-size:22px; margin-bottom:20px;}
+  .cart-summary-row{display:flex; justify-content:space-between; margin-bottom:12px; font-size:15px; color:var(--text-brown);}
+  .cart-summary-row.total{font-size:18px; font-weight:700; color:var(--text-dark); border-top:1px solid var(--border); padding-top:16px; margin-top:16px;}
+  .cart-summary-note{font-size:13px; color:var(--text-muted); margin:16px 0 24px; line-height:1.5;}
+  .empty-cart{grid-column:1/-1; text-align:center; padding:80px 20px; background:#fff; border-radius:12px; color:var(--text-brown);}
+  .empty-cart h3{font-size:26px; margin-bottom:12px;}
+
+  /* ---- Owner Edit Modal ---- */
+  .modal-overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:1000; align-items:center; justify-content:center; padding:20px;}
+  .modal-overlay.active{display:flex;}
+  .modal-box{background:#fff; border-radius:8px; padding:32px; max-width:400px; width:100%;}
+  .modal-box h3{font-size:20px; margin-bottom:20px;}
+  .modal-preview{width:100%; height:180px; object-fit:cover; border-radius:6px; margin-bottom:16px; background:#eee;}
+  .modal-actions{display:flex; gap:12px; margin-top:20px;}
+  .modal-actions button{flex:1;}
+
+  /* ---- Responsive ---- */
+  @media (max-width: 1100px){
+    .product-grid{grid-template-columns:repeat(3,1fr);}
+  }
+  @media (max-width: 900px){
+    .product-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-columns{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:repeat(2,1fr);}
+    .nav-links{display:none;}
+    .product-detail-layout{grid-template-columns:1fr;}
+    .product-detail-image-wrap{height:380px;}
+    .cart-layout{grid-template-columns:1fr;}
+  }
+  @media (max-width: 640px){
+    .section{padding:56px 24px;}
+    .nav-container{padding:14px 20px;}
+    .product-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr;}
+    .footer, .footer-simple, .contact-header, .contact-columns, .faq-section{padding-left:20px; padding-right:20px;}
+    .login-hero{padding:32px;}
+    .hero-home-content{padding:24px;}
+    .hero-home-content h1{font-size:32px;}
+    .cta-box{padding:32px 20px;}
+    .cta-box h2{font-size:30px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1: LOGIN ================= -->
+<div class="page active" id="page-login">
+  <div class="login-wrap">
+    <div class="login-hero">
+      <div class="login-hero-content">
+        <h1>AYYA TEXTILE</h1>
+        <h2>Good Clothes. Good Choice. Good Confidence.</h2>
+        <p>Discover quality clothing for men and women. Explore styles for everyday life and special occasions.</p>
+      </div>
+    </div>
+    <div class="login-form-side">
+      <div class="login-card">
+        <div class="login-card-header">
+          <h2>Welcome Back</h2>
+          <p>Sign in to explore our collection and connect with AYYA TEXTILE.</p>
+        </div>
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="login-id">Mobile or Email</label>
+            <input type="text" id="login-id" placeholder="Enter your mobile or email" autocomplete="username" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required>
+          </div>
+          <div class="form-row-end">
+            <a class="link-accent" href="javascript:void(0)" onclick="alert('Please contact support to reset your password.')">Forgot Password?</a>
+          </div>
+          <div id="login-error" class="login-error"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%; text-transform:uppercase;">Login</button>
+        </form>
+        <div class="login-links">
+          <a class="create-account" href="javascript:void(0)" onclick="alert('Account creation is coming soon!')">CREATE ACCOUNT</a>
+          <a class="guest-link" href="javascript:void(0)" onclick="continueAsGuest()">Continue as Guest &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PAGE 2: HOME ================= -->
+<div class="page" id="page-home">
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">AYYA TEXTILE</div>
+      <div class="nav-links">
+        <a class="nav-link active" href="javascript:void(0)" onclick="goToPage('home')">Home</a>
+        <a class="nav-link" href="javascript:void(0)" onclick="goToPage('products')">Products</a>
+        <a class="nav-link" href="javascript:void(0)" onclick="goToPage('contact')">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <span id="owner-tag" class="owner-tag" style="display:none;">OWNER MODE</span>
+        <button class="nav-icon-btn cart-icon-btn" title="Cart" onclick="goToPage('cart')" style="position:relative;">
+          <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L4 3H1"/></svg>
+          <span class="cart-count-badge" id="cart-badge-1" style="display:none;">0</span>
+        </button>
+        <button class="nav-icon-btn" title="Log out" onclick="logout()">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-home">
+    <div class="hero-home-content">
+      <h1>Find the Right Style for Every Occasion</h1>
+      <p>Explore quality clothing for men and women. Crafted for longevity, designed for everyday elegance.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary-light" onclick="goToPage('products')">Explore Products</button>
+        <button class="btn btn-outline-dark" onclick="alert('Upload page coming soon!')">Upload Product</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collection -->
+  <section class="section collection-section">
+    <div class="section-inner">
+      <div class="collection-header-row">
+        <div>
+          <h2>Our Latest Collection</h2>
+          <p>Upload and display as many product photos as you need.</p>
+        </div>
+        <a class="view-all-link" href="javascript:void(0)" onclick="goToPage('products')">View All Products &rarr;</a>
+      </div>
+      <div class="collection-upload-bar">
+        <span class="collection-upload-note" id="collection-upload-note">Owner can add multiple product images at once.</span>
+        <button class="upload-many-btn" type="button" onclick="openMultiUpload()">&#128247; Upload Many Images</button>
+      </div>
+      <div class="product-grid" id="collection-grid"></div>
+    </div>
+  </section>
+
+  <!-- Category -->
+  <section class="section" style="background:var(--bg-cream);">
+    <div class="section-inner">
+      <div class="category-grid">
+        <div class="category-card" style="background-image:url('https://www.figma.com/api/mcp/asset/1cc2bce5-8dfb-43e5-9654-02edd1046596.png');">
+          <div class="category-content">
+            <h3>Men's Collection</h3>
+            <p>Refined essentials designed for the modern gentleman.</p>
+            <button class="btn btn-white" onclick="alert('Men\'s collection coming soon!')">Explore Men's</button>
+          </div>
+        </div>
+        <div class="category-card" style="background-image:url('https://www.figma.com/api/mcp/asset/0fc640f3-4f81-4b05-b4db-b816b08f1c33.png');">
+          <div class="category-content">
+            <h3>Women's Collection</h3>
+            <p>Timeless silhouettes crafted from premium natural fibers.</p>
+            <button class="btn btn-white" onclick="alert('Women\'s collection coming soon!')">Explore Women's</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose -->
+  <section class="section why-choose">
+    <div class="section-inner">
+      <div class="section-header"><h2>Why Choose AYYA TEXTILE</h2></div>
+      <div class="why-grid">
+        <div>
+          <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3>Quality Clothing</h3>
+          <p>Sourced from the finest materials to ensure longevity and comfort.</p>
+        </div>
+        <div>
+          <div class="why-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M2 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/><circle cx="17" cy="8" r="2.5"/><path d="M22 21v-1a4 4 0 0 0-3-3.87"/></svg></div>
+          <h3>Styles for Everyone</h3>
+          <p>A versatile range of fits and designs for every body type.</p>
+        </div>
+        <div>
+          <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>Easy Enquiry</h3>
+          <p>Streamlined process to request details or place bulk orders.</p>
+        </div>
+        <div>
+          <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M20.8 4.6c-2-2-5.3-2-7.3.1L12 6.2l-1.5-1.5c-2-2-5.3-2-7.3-.1-2 2-2 5.3.1 7.3L12 20.5l8.7-8.6c2.1-2 2.1-5.3.1-7.3z"/></svg></div>
+          <h3>Friendly Support</h3>
+          <p>Our team is always here to assist you with a warm smile.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section">
+    <div class="cta-box">
+      <h2>Looking for Something Special?</h2>
+      <p>Can't find exactly what you need in our standard catalog? Reach out for custom orders, styling advice, or wholesale inquiries.</p>
+      <div class="cta-buttons">
+        <button class="btn btn-primary-light" onclick="goToPage('contact')">Contact Us</button>
+        <a class="btn btn-outline-muted" href="https://wa.me/919790098904" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.5 3.5A10 10 0 0 0 3.6 16.3L2 22l5.9-1.6A10 10 0 1 0 20.5 3.5zM12 20a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20z"/></svg>
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h4>AYYA TEXTILE</h4>
+        <p>Crafted for longevity. Elegance in every thread.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Men's Wear</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Women's Wear</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">New Arrivals</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Privacy Policy</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Terms of Service</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Shipping Info</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Returns</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <div class="footer-social">
+          <a href="https://wa.me/919790098904" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="javascript:void(0)"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2024 AYYA TEXTILE. All rights reserved. Crafted for longevity.</div>
+  </footer>
+</div>
+
+<!-- ================= PAGE 3: CONTACT / ENQUIRY ================= -->
+<div class="page" id="page-contact">
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">AYYA TEXTILE</div>
+      <div class="nav-links">
+        <a class="nav-link" href="javascript:void(0)" onclick="goToPage('home')">Home</a>
+        <a class="nav-link" href="javascript:void(0)" onclick="goToPage('products')">Products</a>
+        <a class="nav-link active" href="javascript:void(0)" onclick="goToPage('contact')">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn cart-icon-btn" title="Cart" onclick="goToPage('cart')" style="position:relative;">
+          <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L4 3H1"/></svg>
+          <span class="cart-count-badge" id="cart-badge-2" style="display:none;">0</span>
+        </button>
+        <button class="nav-icon-btn" title="Log out" onclick="logout()">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="contact-header">
+    <h1>Contact Us</h1>
+    <p>We're here to assist you with any questions about our premium textiles. Reach out to us for inquiries or support.</p>
+  </div>
+
+  <div class="contact-columns">
+    <div class="contact-left">
+      <h2>Get in Touch</h2>
+
+      <div class="contact-card">
+        <div class="contact-card-left">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+          <div>
+            <h3>Owner</h3>
+            <div class="contact-value">R. Thilagavathi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card-left">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 3a2 2 0 0 1-.4 2.1L8 10.1a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c1 .4 2 .6 3 .7a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div>
+            <h3>Phone</h3>
+            <div class="contact-value">9790098904</div>
+          </div>
+        </div>
+        <a class="btn btn-dark-solid" href="tel:9790098904">Call Now</a>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card-left">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M20.5 3.5A10 10 0 0 0 3.6 16.3L2 22l5.9-1.6A10 10 0 1 0 20.5 3.5zM12 20a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20z"/></svg></div>
+          <div>
+            <h3>WhatsApp</h3>
+            <div class="contact-value">9790098904</div>
+          </div>
+        </div>
+        <a class="btn" style="background:var(--whatsapp); color:#fff; border-radius:0;" href="https://wa.me/919790098904" target="_blank" rel="noopener">Message</a>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <div class="enquiry-box">
+        <h2>Send Us an Enquiry</h2>
+        <form id="enquiry-form" onsubmit="submitEnquiry(event)">
+          <div class="form-group">
+            <label for="enq-name">Name</label>
+            <input type="text" id="enq-name" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="enq-email">Email</label>
+            <input type="email" id="enq-email" placeholder="Your email address" required>
+          </div>
+          <div class="form-group">
+            <label for="enq-phone">Phone</label>
+            <input type="tel" id="enq-phone" placeholder="Your contact number" required>
+          </div>
+          <button type="submit" id="enq-submit-btn" class="btn btn-dark-solid" style="width:auto; margin-top:8px;">SEND ENQUIRY &rarr;</button>
+          <div id="enq-form-message" class="form-message"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-section">
+    <div class="section-header">
+      <h2>Frequently Asked Questions</h2>
+      <p>Quick answers to common inquiries.</p>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question">
+        <span>What types of clothing do you offer?</span>
+        <svg class="faq-chevron" width="14" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="faq-answer">We offer a curated range of men's and women's clothing, including shirts, dresses, denim, knitwear, and accessories — all crafted for everyday elegance and longevity.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question">
+        <span>What is the fastest way to get a response?</span>
+        <svg class="faq-chevron" width="14" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="faq-answer">WhatsApp or a phone call to 9790098904 usually gets you the quickest response. You can also submit the enquiry form above.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question">
+        <span>Can I inquire about specific sizes or custom colours?</span>
+        <svg class="faq-chevron" width="14" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="faq-answer">Yes! Mention the item name and your requirements in the enquiry form or over WhatsApp, and our team will get back to you with availability.</div>
+    </div>
+  </div>
+
+  <div class="footer-simple">
+    <div class="footer-simple-inner">
+      <div>
+        <h4 style="font-weight:400; font-size:16px; margin-bottom:8px;">AYYA TEXTILE</h4>
+        <p style="color:var(--text-brown); font-size:12px;">© 2024 AYYA TEXTILE. All rights reserved. Crafted for longevity.</p>
+      </div>
+      <div class="links-row">
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Privacy Policy</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Terms of Service</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Shipping Info</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Returns</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PAGE 4: PRODUCTS (Full Catalog) ================= -->
+<div class="page" id="page-products">
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">AYYA TEXTILE</div>
+      <div class="nav-links">
+        <a class="nav-link" href="javascript:void(0)" onclick="goToPage('home')">Home</a>
+        <a class="nav-link active" href="javascript:void(0)" onclick="goToPage('products')">Products</a>
+        <a class="nav-link" href="javascript:void(0)" onclick="goToPage('contact')">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <span id="owner-tag-products" class="owner-tag" style="display:none;">OWNER MODE</span>
+        <button class="nav-icon-btn cart-icon-btn" title="Cart" onclick="goToPage('cart')" style="position:relative;">
+          <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L4 3H1"/></svg>
+          <span class="cart-count-badge" id="cart-badge-3" style="display:none;">0</span>
+        </button>
+        <button class="nav-icon-btn" title="Log out" onclick="logout()">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="contact-header">
+    <h1>All Products</h1>
+    <p>Browse the complete AYYA TEXTILE collection for men and women.</p>
+  </div>
+
+  <section class="section collection-section">
+    <div class="section-inner">
+      <div class="collection-upload-bar">
+        <span class="collection-upload-note" id="products-upload-note">Owner can add multiple product images at once.</span>
+        <button class="upload-many-btn" type="button" onclick="openMultiUpload()">&#128247; Upload Many Images</button>
+      </div>
+      <div class="product-grid" id="products-grid-full"></div>
+    </div>
+  </section>
+
+  <div class="footer-simple">
+    <div class="footer-simple-inner">
+      <div>
+        <h4 style="font-weight:400; font-size:16px; margin-bottom:8px;">AYYA TEXTILE</h4>
+        <p style="color:var(--text-brown); font-size:12px;">© 2024 AYYA TEXTILE. All rights reserved. Crafted for longevity.</p>
+      </div>
+      <div class="links-row">
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Privacy Policy</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Terms of Service</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Shipping Info</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Returns</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PAGE 5: PRODUCT DETAIL ================= -->
+<div class="page" id="page-product-detail">
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">AYYA TEXTILE</div>
+      <div class="nav-links">
+        <a class="nav-link" href="javascript:void(0)" onclick="goToPage('home')">Home</a>
+        <a class="nav-link" href="javascript:void(0)" onclick="goToPage('products')">Products</a>
+        <a class="nav-link" href="javascript:void(0)" onclick="goToPage('contact')">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn cart-icon-btn" title="Cart" onclick="goToPage('cart')" style="position:relative;">
+          <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L4 3H1"/></svg>
+          <span class="cart-count-badge" id="cart-badge-4" style="display:none;">0</span>
+        </button>
+        <button class="nav-icon-btn" title="Log out" onclick="logout()">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="section" style="padding-bottom:0;">
+    <div class="section-inner">
+      <a class="view-all-link" href="javascript:void(0)" onclick="goToPage('products')" style="margin-bottom:24px; display:inline-flex;">&larr; Back to All Products</a>
+      <div class="product-detail-layout">
+        <div class="product-detail-image-wrap">
+          <img id="pd-image" class="product-detail-image" src="" alt="">
+        </div>
+        <div class="product-detail-info">
+          <span id="pd-badge" class="product-badge badge-new" style="position:static; display:inline-block; width:fit-content; margin-bottom:8px;"></span>
+          <h1 id="pd-name">Product Name</h1>
+          <div id="pd-price" class="product-detail-price">₹0</div>
+          <p id="pd-description" class="product-detail-desc">Description</p>
+
+          <div class="product-detail-qty-row">
+            <span class="qty-label">Quantity</span>
+            <div class="qty-stepper">
+              <button type="button" onclick="changeQty(-1)">&minus;</button>
+              <span id="pd-qty">1</span>
+              <button type="button" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+
+          <div class="product-detail-actions">
+            <button class="btn btn-primary" style="flex:1;" onclick="addToCart(currentDetailProductId, currentDetailQty); alert(currentDetailQty + ' item(s) added to cart!')">Add to Cart</button>
+            <button class="btn btn-outline-dark" style="flex:1;" onclick="goToPage('contact')">Enquire About This</button>
+          </div>
+
+          <div class="product-detail-meta">
+            <div><strong>Category:</strong> AYYA TEXTILE Collection</div>
+            <div><strong>Care:</strong> Machine wash cold, hang dry.</div>
+            <div><strong>Delivery:</strong> Ships within 3&ndash;5 business days.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-simple" style="margin-top:64px;">
+    <div class="footer-simple-inner">
+      <div>
+        <h4 style="font-weight:400; font-size:16px; margin-bottom:8px;">AYYA TEXTILE</h4>
+        <p style="color:var(--text-brown); font-size:12px;">© 2024 AYYA TEXTILE. All rights reserved. Crafted for longevity.</p>
+      </div>
+      <div class="links-row">
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Privacy Policy</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Terms of Service</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Shipping Info</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Returns</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PAGE 6: CART ================= -->
+<div class="page" id="page-cart">
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">AYYA TEXTILE</div>
+      <div class="nav-links">
+        <a class="nav-link" href="javascript:void(0)" onclick="goToPage('home')">Home</a>
+        <a class="nav-link" href="javascript:void(0)" onclick="goToPage('products')">Products</a>
+        <a class="nav-link" href="javascript:void(0)" onclick="goToPage('contact')">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn" title="Log out" onclick="logout()">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="contact-header">
+    <h1>Your Cart</h1>
+    <p>Review the items you've selected before sending an enquiry.</p>
+  </div>
+
+  <div class="contact-columns" style="grid-template-columns:1fr;">
+    <div class="cart-layout" id="cart-layout">
+      <div id="cart-items-list"></div>
+      <div class="cart-summary-box">
+        <h2>Order Summary</h2>
+        <div class="cart-summary-row"><span>Items</span><span id="cart-summary-count">0</span></div>
+        <div class="cart-summary-row total"><span>Subtotal</span><span id="cart-summary-total">₹0</span></div>
+        <p class="cart-summary-note">AYYA TEXTILE doesn't process online payments yet. Send your cart as an enquiry and our team will confirm pricing, sizing and delivery with you directly.</p>
+        <button class="btn btn-dark-solid" style="width:100%; margin-bottom:12px;" onclick="goToPage('contact')">Proceed to Enquiry</button>
+        <button class="btn btn-outline-dark" style="width:100%;" onclick="goToPage('products')">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-simple">
+    <div class="footer-simple-inner">
+      <div>
+        <h4 style="font-weight:400; font-size:16px; margin-bottom:8px;">AYYA TEXTILE</h4>
+        <p style="color:var(--text-brown); font-size:12px;">© 2024 AYYA TEXTILE. All rights reserved. Crafted for longevity.</p>
+      </div>
+      <div class="links-row">
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Privacy Policy</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Terms of Service</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Shipping Info</a>
+        <a href="javascript:void(0)" onclick="alert('Coming soon!')">Returns</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= OWNER: MULTI IMAGE UPLOAD ================= -->
+<div class="modal-overlay" id="multi-upload-modal">
+  <div class="modal-box" style="max-width:520px;">
+    <h3>Upload Product Images</h3>
+    <p style="color:var(--text-brown); font-size:13px; margin-top:-12px; margin-bottom:16px;">
+      Select multiple photos. Each photo will be added to <strong>Our Latest Collection</strong>.
+    </p>
+    <div class="form-group">
+      <label for="multi-image-input">Choose Product Photos</label>
+      <input type="file" id="multi-image-input" accept="image/*" multiple onchange="previewMultiImages(event)">
+    </div>
+    <div id="multi-upload-preview" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;"></div>
+    <div id="multi-upload-status" style="font-size:13px;color:var(--text-brown);margin-top:12px;min-height:20px;"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline-dark" onclick="closeMultiUpload()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveMultiUpload()">Add Images</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= OWNER: EDIT PRODUCT MODAL ================= -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal-box">
+    <h3>Edit Product</h3>
+    <p style="color:var(--text-brown); font-size:13px; margin-top:-12px; margin-bottom:16px;">
+      Owner can change the product name, photo and price in Indian Rupees.
+    </p>
+    <img id="edit-preview-img" class="modal-preview" src="" alt="Preview">
+    <div class="form-group">
+      <label for="edit-image-input">Product Image</label>
+      <input type="file" id="edit-image-input" accept="image/*" onchange="handleImageUpload(event)">
+    </div>
+    <div class="form-group">
+      <label for="edit-name-input">Product Name</label>
+      <input type="text" id="edit-name-input" placeholder="Enter product name">
+    </div>
+    <div class="form-group">
+      <label for="edit-price-input">Price (₹ INR)</label>
+      <input type="number" id="edit-price-input" step="1" min="0" placeholder="e.g. 2499">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline-dark" onclick="closeEditModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveProductEdit()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== CONFIG ===================== */
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwrX5xgx4YMjg7M_fDdALFf8yjPsrm8nFFLSniR4i4JqVq6WyMEoSlWqRAdQlc-CaPPOQ/exec";
+var OWNER_ID = "naveen";
+var OWNER_PASSWORD = "naveen1122";
+
+/* ===================== PAGE NAVIGATION ===================== */
+function goToPage(pageName){
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.getElementById('page-' + pageName).classList.add('active');
+  window.scrollTo(0, 0);
+  if(pageName === 'home' || pageName === 'products'){
+    renderProducts();
+    updateOwnerBadge();
+  }
+  if(pageName === 'cart'){
+    renderCart();
+  }
+}
+
+/* ===================== LOGIN ===================== */
+var ownerMode = (localStorage.getItem('ayya_owner_mode') === 'true');
+
+function handleLogin(event){
+  event.preventDefault();
+  var idVal = document.getElementById('login-id').value.trim();
+  var pwVal = document.getElementById('login-password').value;
+  var errorEl = document.getElementById('login-error');
+
+  if(!idVal || !pwVal){
+    errorEl.textContent = 'Please enter both fields.';
+    return;
+  }
+
+  if(idVal === OWNER_ID && pwVal === OWNER_PASSWORD){
+    ownerMode = true;
+    localStorage.setItem('ayya_owner_mode', 'true');
+    localStorage.setItem('ayya_user_name', 'Naveen (Owner)');
+  } else {
+    ownerMode = false;
+    localStorage.setItem('ayya_owner_mode', 'false');
+    localStorage.setItem('ayya_user_name', idVal);
+  }
+  errorEl.textContent = '';
+  goToPage('home');
+}
+
+function continueAsGuest(){
+  ownerMode = false;
+  localStorage.setItem('ayya_owner_mode', 'false');
+  localStorage.setItem('ayya_user_name', 'Guest');
+  goToPage('home');
+}
+
+function logout(){
+  localStorage.removeItem('ayya_owner_mode');
+  localStorage.removeItem('ayya_user_name');
+  ownerMode = false;
+  goToPage('login');
+}
+
+function updateOwnerBadge(){
+  ['owner-tag', 'owner-tag-products'].forEach(function(tagId){
+    var tag = document.getElementById(tagId);
+    if(tag){ tag.style.display = ownerMode ? 'inline-block' : 'none'; }
+  });
+}
+
+/* ===================== PRODUCTS (with Owner editing) ===================== */
+var defaultProducts = [
+  { id:'p1', name:'Classic Linen Shirt', price:85.00, badge:'New Arrival',
+    image:'https://www.figma.com/api/mcp/asset/e9e2842a-7652-490c-95e5-9adb5d660e19.png' },
+  { id:'p2', name:'Silk Evening Blouse', price:120.00, badge:null,
+    image:'https://www.figma.com/api/mcp/asset/be4d6d63-7590-408d-8f75-496b19df3378.png' },
+  { id:'p3', name:'Tailored Raw Denim', price:145.00, badge:'Limited Stock',
+    image:'https://www.figma.com/api/mcp/asset/b522ee04-5200-4643-9407-30af4be391d2.png' },
+  { id:'p4', name:'Merino Blend Knit', price:95.00, badge:null,
+    image:'https://www.figma.com/api/mcp/asset/5c5c65a4-9fbf-440a-bc81-12a214696adf.png' },
+  { id:'p5', name:'Olive Drape Dress', price:160.00, badge:null,
+    image:'https://www.figma.com/api/mcp/asset/560bc143-ce5a-491f-8ff2-97f39847c952.png' },
+  { id:'p6', name:'Structured Tote', price:210.00, badge:null,
+    image:'https://www.figma.com/api/mcp/asset/1b97945c-d4c6-4271-8834-17cb656c7438.png' }
+];
+
+function loadProducts(){
+  var saved = localStorage.getItem('ayya_products');
+  if(saved){
+    try{ return JSON.parse(saved); } catch(e){ /* fall through */ }
+  }
+  return defaultProducts;
+}
+function saveProducts(list){
+  try{
+    localStorage.setItem('ayya_products', JSON.stringify(list));
+    return true;
+  }catch(e){
+    alert('Storage is full. Please upload fewer/smaller images.');
+    return false;
+  }
+}
+
+var products = loadProducts();
+var currentEditId = null;
+var pendingMultiFiles = [];
+
+function renderProducts(){
+  ['collection-grid', 'products-grid-full'].forEach(function(gridId){
+    renderProductsIntoGrid(gridId);
+  });
+}
+
+function renderProductsIntoGrid(gridId){
+  var grid = document.getElementById(gridId);
+  if(!grid) return;
+  grid.innerHTML = '';
+
+  if(!products.length){
+    grid.innerHTML = '<div class="empty-products"><h3>No products yet</h3><p>Owner can click "Upload Many Images" to add product photos.</p></div>';
+    return;
+  }
+
+  products.forEach(function(p){
+    var badgeHtml = '';
+    if(p.badge){
+      var badgeClass = (p.badge === 'Limited Stock') ? 'badge-limited' : 'badge-new';
+      badgeHtml = '<span class="product-badge ' + badgeClass + '">' + p.badge + '</span>';
+    }
+
+    var editBtnHtml = ownerMode
+      ? '<button class="owner-edit-btn" title="Edit product" onclick="openEditModal(\'' + p.id + '\')">&#9998;</button>'
+      : '';
+
+    var deleteBtnHtml = ownerMode
+      ? '<button class="owner-edit-btn" style="right:56px;color:#a13d2d;" title="Delete product" onclick="deleteProduct(\'' + p.id + '\')">&#128465;</button>'
+      : '';
+
+    var card = document.createElement('div');
+    card.className = 'product-card';
+    card.innerHTML =
+      '<div class="product-image-wrap">' +
+        '<img class="product-image" src="' + p.image + '" alt="' + p.name + '" loading="lazy">' +
+        badgeHtml +
+        deleteBtnHtml +
+        editBtnHtml +
+      '</div>' +
+      '<div class="product-info">' +
+        '<div class="product-title-row">' +
+          '<h3 class="product-title">' + p.name + '</h3>' +
+          '<span class="product-price">₹' + Number(p.price || 0).toLocaleString('en-IN') + '</span>' +
+        '</div>' +
+        '<div class="product-actions">' +
+          '<button class="btn-view-details" onclick="viewProductDetail(\'' + p.id + '\')">View Details</button>' +
+          '<button class="btn-icon-cart" onclick="addToCart(\'' + p.id + '\', 1); alert(\'Added to cart!\')"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L4 3H1"/></svg></button>' +
+        '</div>' +
+      '</div>';
+    grid.appendChild(card);
+  });
+}
+
+/* ---------- Product detail page ---------- */
+var currentDetailQty = 1;
+var currentDetailProductId = null;
+
+function viewProductDetail(id){
+  var p = products.find(function(x){ return x.id === id; });
+  if(!p) return;
+
+  currentDetailQty = 1;
+  currentDetailProductId = id;
+  document.getElementById('pd-image').src = p.image;
+  document.getElementById('pd-image').alt = p.name;
+  document.getElementById('pd-name').textContent = p.name;
+  document.getElementById('pd-price').textContent = '₹' + Number(p.price || 0).toLocaleString('en-IN');
+  document.getElementById('pd-qty').textContent = '1';
+  document.getElementById('pd-description').textContent =
+    'A signature piece from the AYYA TEXTILE collection. ' + p.name + ' is crafted with quality fabric for everyday comfort and lasting elegance, designed to suit both casual and special occasions.';
+
+  var badgeEl = document.getElementById('pd-badge');
+  if(p.badge){
+    badgeEl.textContent = p.badge;
+    badgeEl.className = 'product-badge ' + (p.badge === 'Limited Stock' ? 'badge-limited' : 'badge-new');
+    badgeEl.style.display = 'inline-block';
+  } else {
+    badgeEl.style.display = 'none';
+  }
+
+  goToPage('product-detail');
+}
+
+function changeQty(delta){
+  currentDetailQty = Math.max(1, currentDetailQty + delta);
+  document.getElementById('pd-qty').textContent = currentDetailQty;
+}
+
+/* ---------- Cart ---------- */
+function loadCart(){
+  var saved = localStorage.getItem('ayya_cart');
+  if(saved){
+    try{ return JSON.parse(saved); } catch(e){ /* fall through */ }
+  }
+  return [];
+}
+function saveCart(list){
+  try{
+    localStorage.setItem('ayya_cart', JSON.stringify(list));
+  }catch(e){ /* storage full, ignore silently */ }
+}
+
+var cart = loadCart();
+
+function addToCart(productId, qty){
+  if(!productId) return;
+  var existing = cart.find(function(c){ return c.productId === productId; });
+  if(existing){
+    existing.qty += qty;
+  } else {
+    cart.push({ productId: productId, qty: qty });
+  }
+  saveCart(cart);
+  updateCartBadge();
+}
+
+function removeFromCart(productId){
+  cart = cart.filter(function(c){ return c.productId !== productId; });
+  saveCart(cart);
+  updateCartBadge();
+  renderCart();
+}
+
+function changeCartQty(productId, delta){
+  var item = cart.find(function(c){ return c.productId === productId; });
+  if(!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  saveCart(cart);
+  renderCart();
+}
+
+function cartItemCount(){
+  return cart.reduce(function(sum, c){ return sum + c.qty; }, 0);
+}
+
+function updateCartBadge(){
+  var count = cartItemCount();
+  document.querySelectorAll('.cart-count-badge').forEach(function(el){
+    el.textContent = count;
+    el.style.display = count > 0 ? 'flex' : 'none';
+  });
+}
+
+function renderCart(){
+  var listEl = document.getElementById('cart-items-list');
+  var countEl = document.getElementById('cart-summary-count');
+  var totalEl = document.getElementById('cart-summary-total');
+  if(!listEl) return;
+
+  if(!cart.length){
+    listEl.innerHTML = '<div class="empty-cart"><h3>Your cart is empty</h3><p>Browse the collection and add items you like.</p></div>';
+    countEl.textContent = '0';
+    totalEl.textContent = '₹0';
+    return;
+  }
+
+  var total = 0;
+  var itemCount = 0;
+  listEl.innerHTML = '';
+
+  cart.forEach(function(c){
+    var p = products.find(function(x){ return x.id === c.productId; });
+    if(!p) return;
+    var lineTotal = (p.price || 0) * c.qty;
+    total += lineTotal;
+    itemCount += c.qty;
+
+    var row = document.createElement('div');
+    row.className = 'cart-item';
+    row.innerHTML =
+      '<img class="cart-item-img" src="' + p.image + '" alt="' + p.name + '">' +
+      '<div class="cart-item-info">' +
+        '<h3>' + p.name + '</h3>' +
+        '<div class="cart-item-price">₹' + Number(p.price || 0).toLocaleString('en-IN') + ' each</div>' +
+        '<a class="cart-item-remove" href="javascript:void(0)" onclick="removeFromCart(\'' + p.id + '\')">Remove</a>' +
+      '</div>' +
+      '<div class="qty-stepper">' +
+        '<button type="button" onclick="changeCartQty(\'' + p.id + '\', -1)">&minus;</button>' +
+        '<span>' + c.qty + '</span>' +
+        '<button type="button" onclick="changeCartQty(\'' + p.id + '\', 1)">+</button>' +
+      '</div>' +
+      '<div class="cart-item-line-total">₹' + lineTotal.toLocaleString('en-IN') + '</div>';
+    listEl.appendChild(row);
+  });
+
+  countEl.textContent = itemCount;
+  totalEl.textContent = '₹' + total.toLocaleString('en-IN');
+}
+
+
+function openMultiUpload(){
+  if(!ownerMode){
+    alert('Please login as owner to upload product images.');
+    return;
+  }
+  pendingMultiFiles = [];
+  document.getElementById('multi-image-input').value = '';
+  document.getElementById('multi-upload-preview').innerHTML = '';
+  document.getElementById('multi-upload-status').textContent = '';
+  document.getElementById('multi-upload-modal').classList.add('active');
+}
+
+function closeMultiUpload(){
+  document.getElementById('multi-upload-modal').classList.remove('active');
+  pendingMultiFiles = [];
+}
+
+function previewMultiImages(evt){
+  pendingMultiFiles = Array.from(evt.target.files || []);
+  var preview = document.getElementById('multi-upload-preview');
+  var status = document.getElementById('multi-upload-status');
+  preview.innerHTML = '';
+
+  if(!pendingMultiFiles.length){
+    status.textContent = '';
+    return;
+  }
+
+  status.textContent = pendingMultiFiles.length + ' image(s) selected.';
+
+  pendingMultiFiles.slice(0, 20).forEach(function(file){
+    var reader = new FileReader();
+    reader.onload = function(e){
+      var img = document.createElement('img');
+      img.src = e.target.result;
+      img.style.width = '100%';
+      img.style.height = '90px';
+      img.style.objectFit = 'cover';
+      img.style.borderRadius = '6px';
+      preview.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  if(pendingMultiFiles.length > 20){
+    status.textContent += ' Only the first 20 will be added at once.';
+  }
+}
+
+function saveMultiUpload(){
+  if(!pendingMultiFiles.length){
+    alert('Please select at least one image.');
+    return;
+  }
+
+  var status = document.getElementById('multi-upload-status');
+  status.textContent = 'Adding images...';
+
+  var files = pendingMultiFiles.slice(0, 20);
+  var loaded = [];
+  var finished = 0;
+
+  files.forEach(function(file, index){
+    var reader = new FileReader();
+    reader.onload = function(e){
+      loaded[index] = {
+        id: 'upload_' + Date.now() + '_' + index + '_' + Math.random().toString(36).slice(2),
+        name: file.name.replace(/\.[^/.]+$/, '') || ('Product ' + (products.length + index + 1)),
+        price: 0,
+        badge: 'New Arrival',
+        image: e.target.result
+      };
+      finished++;
+
+      if(finished === files.length){
+        products = products.concat(loaded);
+        if(saveProducts(products)){
+          closeMultiUpload();
+          renderProducts();
+          alert(files.length + ' product image(s) added to Our Latest Collection.');
+        }
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ---------- Edit / delete product ---------- */
+function openEditModal(id){
+  currentEditId = id;
+  var p = products.find(function(x){ return x.id === id; });
+  if(!p) return;
+  document.getElementById('edit-preview-img').src = p.image;
+  document.getElementById('edit-name-input').value = p.name;
+  document.getElementById('edit-price-input').value = p.price;
+  document.getElementById('edit-modal').classList.add('active');
+}
+function closeEditModal(){
+  document.getElementById('edit-modal').classList.remove('active');
+  currentEditId = null;
+}
+function handleImageUpload(evt){
+  var file = evt.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e){
+    document.getElementById('edit-preview-img').src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function saveProductEdit(){
+  var p = products.find(function(x){ return x.id === currentEditId; });
+  if(!p) return;
+  var newName = document.getElementById('edit-name-input').value.trim();
+  var newPrice = parseFloat(document.getElementById('edit-price-input').value);
+
+  if(newName){ p.name = newName; }
+  if(!isNaN(newPrice) && newPrice >= 0){ p.price = newPrice; }
+  p.image = document.getElementById('edit-preview-img').src;
+
+  if(saveProducts(products)){
+    closeEditModal();
+    renderProducts();
+  }
+}
+function deleteProduct(id){
+  if(!ownerMode) return;
+  var p = products.find(function(x){ return x.id === id; });
+  if(!p) return;
+  if(confirm('Delete "' + p.name + '" from the collection?')){
+    products = products.filter(function(x){ return x.id !== id; });
+    saveProducts(products);
+    renderProducts();
+  }
+}
+
+/* ===================== FAQ TOGGLE ===================== */
+function toggleFaq(el){
+  el.classList.toggle('open');
+}
+
+/* ===================== ENQUIRY FORM -> GOOGLE APPS SCRIPT ===================== */
+/* CRITICAL: built to run from file:// with no server.
+   - GET request only, params in the URL query string
+   - mode "no-cors" so the browser doesn't block the request (response is opaque)
+   - never read response.json()/status/ok — we cannot see it, so we just
+     assume success once the request completes without a network-level error */
+function submitEnquiry(event){
+  event.preventDefault();
+
+  var name = document.getElementById('enq-name').value.trim();
+  var email = document.getElementById('enq-email').value.trim();
+  var phone = document.getElementById('enq-phone').value.trim();
+  var msgEl = document.getElementById('enq-form-message');
+  var btn = document.getElementById('enq-submit-btn');
+
+  if(!name || !email || !phone){
+    msgEl.textContent = 'Please fill in all fields.';
+    msgEl.className = 'form-message error';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'SENDING...';
+  msgEl.textContent = '';
+  msgEl.className = 'form-message';
+
+  var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+  fetch(url, { method: "GET", mode: "no-cors" })
+    .then(function(){ showEnquirySuccess(); })
+    .catch(function(){ showEnquiryError(); });
+}
+
+function showEnquirySuccess(){
+  var msgEl = document.getElementById('enq-form-message');
+  var btn = document.getElementById('enq-submit-btn');
+  msgEl.textContent = 'Thank you! Your enquiry has been sent successfully.';
+  msgEl.className = 'form-message success';
+  btn.disabled = false;
+  btn.innerHTML = 'SEND ENQUIRY &rarr;';
+  document.getElementById('enquiry-form').reset();
+}
+function showEnquiryError(){
+  var msgEl = document.getElementById('enq-form-message');
+  var btn = document.getElementById('enq-submit-btn');
+  msgEl.textContent = 'Something went wrong. Please try again.';
+  msgEl.className = 'form-message error';
+  btn.disabled = false;
+  btn.innerHTML = 'SEND ENQUIRY &rarr;';
+}
+
+/* ===================== INIT ===================== */
+renderProducts();
+updateOwnerBadge();
+updateCartBadge();
+</script>
+</body>
+</html>
